@@ -31,6 +31,21 @@ Every metric on screen is calculated live from the supplied trade data — nothi
 
 ---
 
+---
+
+## ❓ Product Questions
+
+**1. What is drawdown in trading?**
+Drawdown is the decline in an account's equity from its previous peak to its current value. For example, if the account reaches $105,000 and then falls to $102,000, the drawdown is $3,000.
+
+**2. Why would a trader care about their remaining drawdown rather than just their current P&L?**
+Current P&L shows how much the trader has gained or lost overall, while remaining drawdown shows how much more the account can lose before reaching its maximum drawdown limit. This gives the trader a clearer picture of how much risk they can still take.
+
+**3. If you had another day to work on this dashboard, what would you improve?**
+I would add timestamps to the trade data so daily loss can be calculated using actual trading days. I'd also add trade filtering, performance breakdown by asset, and automated tests for the calculation logic.
+
+---
+
 ## 🧭 What It Shows
 
 ### 💼 Account Overview
@@ -178,24 +193,6 @@ Current session losses are compared against the daily loss limit the same way, t
 - Zero-value risk limits
 - Risk usage exceeding 100%
 - Progress values exceeding the visual progress-bar range
-
----
-
-## 💡 Product Thinking
-
-**What is drawdown in trading?**
-The decline in account equity from a previous peak to the current level. If an account peaks at $105,000 and falls to $102,000, the current drawdown is $3,000.
-
-**Why show remaining drawdown instead of just P&L?**
-P&L tells a trader their overall result. Remaining drawdown tells them how much further loss the account can absorb before hitting its limit. A trader can be profitable overall and still be close to a drawdown breach after falling from a prior peak — remaining drawdown is the number that actually matters for immediate risk management.
-
-**Given another day, what would I improve?**
-- Add timestamps so daily loss is calculated against real trading-day boundaries, not the whole dataset
-- Trade filtering by asset and direction
-- Performance breakdown by asset
-- Historical risk visualization over time
-- Automated tests for the calculation utilities
-- Additional accessibility passes
 
 ---
 
