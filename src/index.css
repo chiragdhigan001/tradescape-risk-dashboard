@@ -1,0 +1,750 @@
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  color: #e5e7eb;
+  background: #080c14;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(37, 99, 235, 0.08),
+      transparent 30%
+    ),
+    #080c14;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  height: 76px;
+  padding: 0 5%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #1f2937;
+
+  background: rgba(8, 12, 20, 0.9);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.12);
+}
+
+.brand h1 {
+  color: #f8fafc;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.brand p {
+  margin-top: 2px;
+
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.live-status span {
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  box-shadow: 0 0 8px #22c55e;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.dashboard {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding: 48px 0 80px;
+}
+
+.dashboard-intro {
+  margin-bottom: 40px;
+}
+
+.dashboard-intro h1 {
+  margin-top: 5px;
+
+  color: #f8fafc;
+
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.dashboard-intro > div > p:last-child {
+  margin-top: 8px;
+
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: #3b82f6;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.dashboard-section {
+  margin-bottom: 42px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+}
+
+.section-heading h2 {
+  margin-top: 4px;
+
+  color: #f1f5f9;
+
+  font-size: 19px;
+}
+
+/* =========================================
+   METRIC CARDS
+========================================= */
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.performance-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metric-card,
+.risk-item {
+  padding: 20px;
+
+  background: #0d131f;
+
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.metric-card:hover,
+.risk-item:hover {
+  transform: translateY(-2px);
+
+  border-color: #334155;
+  background: #0f1724;
+}
+
+.metric-title,
+.risk-item > p {
+  color: #94a3b8;
+
+  font-size: 12px;
+}
+
+.metric-value,
+.risk-item h3 {
+  margin-top: 10px;
+
+  color: #f8fafc;
+
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+.metric-subtitle {
+  margin-top: 6px;
+
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+.metric-card.positive .metric-value {
+  color: #4ade80;
+}
+
+.metric-card.negative .metric-value {
+  color: #f87171;
+}
+
+/* =========================================
+   RISK MONITOR
+========================================= */
+
+.risk-heading {
+  margin-bottom: 18px;
+}
+
+.risk-status {
+  padding: 8px 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.risk-status.safe {
+  color: #4ade80;
+
+  background: rgba(34, 197, 94, 0.1);
+
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.risk-status.approaching-limit {
+  color: #fbbf24;
+
+  background: rgba(245, 158, 11, 0.1);
+
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.risk-status.at-risk {
+  color: #f87171;
+
+  background: rgba(239, 68, 68, 0.1);
+
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.risk-item span {
+  display: block;
+
+  margin-top: 9px;
+
+  color: #64748b;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.progress {
+  width: 100%;
+  height: 5px;
+
+  margin-top: 14px;
+
+  overflow: hidden;
+
+  border-radius: 100px;
+
+  background: #1e293b;
+}
+
+.progress-value {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #3b82f6;
+
+  transition: width 0.4s ease;
+}
+
+/* =========================================
+   EQUITY CURVE
+========================================= */
+
+.chart-card {
+  padding: 24px;
+
+  overflow: hidden;
+
+  background: #0d131f;
+
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+}
+
+.chart-summary {
+  margin-bottom: 28px;
+
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.chart-summary div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.chart-summary span {
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+.chart-summary strong {
+  color: #f8fafc;
+
+  font-size: 18px;
+}
+
+.chart-summary .positive-text,
+.positive-text {
+  color: #4ade80;
+}
+
+.chart-wrapper {
+  width: 100%;
+  height: 300px;
+}
+
+.feature-badge,
+.trade-count {
+  padding: 6px 10px;
+
+  flex-shrink: 0;
+
+  color: #94a3b8;
+  background: #111827;
+
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+
+  font-size: 11px;
+}
+
+/* =========================================
+   TRADE TABLE
+========================================= */
+
+.table-container {
+  width: 100%;
+
+  overflow-x: auto;
+
+  background: #0d131f;
+
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+}
+
+.trade-table {
+  width: 100%;
+  min-width: 600px;
+
+  border-collapse: collapse;
+}
+
+.trade-table th {
+  padding: 14px 20px;
+
+  color: #64748b;
+  background: #0b111c;
+
+  border-bottom: 1px solid #1e293b;
+
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.trade-table td {
+  padding: 17px 20px;
+
+  color: #cbd5e1;
+
+  border-bottom: 1px solid #182231;
+
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.trade-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.trade-table tbody tr:hover {
+  background: #111827;
+}
+
+.trade-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.trade-table strong {
+  color: #f1f5f9;
+}
+
+/* =========================================
+   TRADE DIRECTION
+========================================= */
+
+.direction {
+  padding: 4px 8px;
+
+  display: inline-block;
+
+  border-radius: 5px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.direction.long {
+  color: #60a5fa;
+
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.direction.short {
+  color: #c084fc;
+
+  background: rgba(168, 85, 247, 0.1);
+}
+
+/* =========================================
+   TRADE RESULTS
+========================================= */
+
+.profit,
+.loss,
+.break-even {
+  width: fit-content;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profit {
+  color: #4ade80;
+}
+
+.loss {
+  color: #f87171;
+}
+
+.break-even {
+  color: #94a3b8;
+}
+
+/* =========================================
+   P&L
+========================================= */
+
+.pnl-positive {
+  color: #4ade80 !important;
+  font-weight: 700;
+}
+
+.pnl-negative {
+  color: #f87171 !important;
+  font-weight: 700;
+}
+
+.pnl-neutral {
+  color: #94a3b8 !important;
+  font-weight: 700;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-state {
+  padding: 50px 20px;
+
+  text-align: center;
+
+  background: #0d131f;
+
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+}
+
+.empty-state p {
+  color: #e2e8f0;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.empty-state span {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #64748b;
+
+  font-size: 12px;
+}
+
+/* =========================================
+   TABLE SCROLLBAR
+========================================= */
+
+.table-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #0d131f;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #334155;
+
+  border-radius: 10px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .dashboard {
+    width: min(94%, 760px);
+  }
+
+  .metric-grid,
+  .risk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .performance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 560px) {
+  .header {
+    height: 68px;
+
+    padding: 0 20px;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand h1 {
+    font-size: 16px;
+  }
+
+  .brand p {
+    font-size: 10px;
+  }
+
+  .live-status {
+    display: none;
+  }
+
+  .dashboard {
+    width: calc(100% - 32px);
+
+    padding-top: 32px;
+    padding-bottom: 50px;
+  }
+
+  .dashboard-intro {
+    margin-bottom: 32px;
+  }
+
+  .dashboard-intro h1 {
+    font-size: 30px;
+  }
+
+  .dashboard-section {
+    margin-bottom: 34px;
+  }
+
+  .metric-grid,
+  .risk-grid,
+  .performance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-card,
+  .risk-item {
+    padding: 18px;
+  }
+
+  .metric-value,
+  .risk-item h3 {
+    font-size: 22px;
+  }
+
+  .risk-heading {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 15px;
+  }
+
+  .chart-card {
+    padding: 18px 10px;
+  }
+
+  .chart-summary {
+    padding: 0 8px;
+
+    gap: 25px;
+  }
+
+  .chart-summary strong {
+    font-size: 16px;
+  }
+
+  .chart-wrapper {
+    height: 250px;
+  }
+
+  .feature-badge {
+    display: none;
+  }
+
+  .trade-table th,
+  .trade-table td {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .dashboard {
+    width: calc(100% - 24px);
+  }
+
+  .chart-summary {
+    gap: 16px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .trade-count {
+    font-size: 10px;
+  }
+}
