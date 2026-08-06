@@ -7,7 +7,7 @@ A responsive trader risk dashboard built for the Tradescape Full Stack Developer
 ![Recharts](https://img.shields.io/badge/Recharts-22B5BF?style=flat-square)
 ![No Backend](https://img.shields.io/badge/Backend-None_(mock_data)-lightgrey?style=flat-square)
 
-**🔗 Live Demo:** [Add deployed URL here]
+**🔗 Live Demo:** https://tradescape-risk-dashboard-48p2.onrender.com/
 
 ---
 
