@@ -164,7 +164,7 @@ Daily Loss Limit:      $5,000
 The supplied trades produce a total P&L of **+$3,250**:
 
 ```text
-$100,000 + $3,250 = $103,250
+$100,000 + $3,250 = $103,250 
 ```
 
 — which matches the supplied current account balance, confirming the calculations are consistent with the source data.
